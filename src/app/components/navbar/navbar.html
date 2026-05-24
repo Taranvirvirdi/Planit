@@ -1,0 +1,11 @@
+<header class="topbar">
+  <div class="logo">Plan<span>It</span></div>
+  <div class="role-switcher">
+    <button [class.active]="role === 'manager'" (click)="setRole('manager')">Manager</button>
+    <button [class.active]="role === 'employee'" (click)="setRole('employee')">Employee</button>
+  </div>
+  <div class="topbar-right">
+    <div class="avatar">{{ userInitials }}</div>
+    <span class="username">{{ userName }}</span>
+  </div>
+</header>

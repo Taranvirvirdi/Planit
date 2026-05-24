@@ -1,0 +1,83 @@
+<div class="task-board">
+  <div class="page-header">
+    <div>
+      <h1 class="page-title">Task Board</h1>
+      <p class="page-sub">Drag tasks across columns to update status</p>
+    </div>
+  </div>
+
+  <div class="filters">
+    <button [class.active]="filter === 'all'" (click)="setFilter('all')">All</button>
+    <button [class.active]="filter === 'high'" (click)="setFilter('high')">High Priority</button>
+    <button [class.active]="filter === 'medium'" (click)="setFilter('medium')">Medium</button>
+    <button [class.active]="filter === 'low'" (click)="setFilter('low')">Low</button>
+  </div>
+
+  <div class="kanban">
+    <!-- Pending Column -->
+    <div class="kanban-col" (dragover)="allowDrop($event)" (drop)="onDrop('pending')">
+      <div class="col-header">
+        <div class="col-dot pending"></div>
+        <div class="col-title">Pending</div>
+        <div class="col-count">{{ getFilteredTasks('pending').length }}</div>
+      </div>
+      <div
+        class="task-card"
+        *ngFor="let task of getFilteredTasks('pending')"
+        draggable="true"
+        (dragstart)="onDragStart(task.id)">
+        <div class="task-title">{{ task.title }}</div>
+        <div class="task-meta">
+          <span class="priority" [class]="task.priority">{{ task.priority }}</span>
+          <span class="assignee">{{ task.assigneeInitials }}</span>
+        </div>
+        <div class="due">Due {{ task.due }}</div>
+      </div>
+    </div>
+
+    <!-- In Progress Column -->
+    <div class="kanban-col" (dragover)="allowDrop($event)" (drop)="onDrop('inprogress')">
+      <div class="col-header">
+        <div class="col-dot inprogress"></div>
+        <div class="col-title">In Progress</div>
+        <div class="col-count">{{ getFilteredTasks('inprogress').length }}</div>
+      </div>
+      <div
+        class="task-card"
+        *ngFor="let task of getFilteredTasks('inprogress')"
+        draggable="true"
+        (dragstart)="onDragStart(task.id)">
+        <div class="task-title">{{ task.title }}</div>
+        <div class="task-meta">
+          <span class="priority" [class]="task.priority">{{ task.priority }}</span>
+          <span class="assignee">{{ task.assigneeInitials }}</span>
+        </div>
+        <div class="due">Due {{ task.due }}</div>
+        <div class="progress-bar">
+          <div class="progress-fill" [style.width.%]="task.progress"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Done Column -->
+    <div class="kanban-col" (dragover)="allowDrop($event)" (drop)="onDrop('done')">
+      <div class="col-header">
+        <div class="col-dot done"></div>
+        <div class="col-title">Completed</div>
+        <div class="col-count">{{ getFilteredTasks('done').length }}</div>
+      </div>
+      <div
+        class="task-card"
+        *ngFor="let task of getFilteredTasks('done')"
+        draggable="true"
+        (dragstart)="onDragStart(task.id)">
+        <div class="task-title">{{ task.title }}</div>
+        <div class="task-meta">
+          <span class="priority" [class]="task.priority">{{ task.priority }}</span>
+          <span class="assignee">{{ task.assigneeInitials }}</span>
+        </div>
+        <div class="due">Due {{ task.due }}</div>
+      </div>
+    </div>
+  </div>
+</div>

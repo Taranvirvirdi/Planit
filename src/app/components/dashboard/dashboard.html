@@ -1,0 +1,43 @@
+<div class="dashboard">
+  <div class="page-header">
+    <div>
+      <h1 class="page-title">Dashboard</h1>
+      <p class="page-sub">Welcome back! Here's what's happening.</p>
+    </div>
+  </div>
+
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-label">Total Tasks</div>
+      <div class="stat-value">{{ stats.total }}</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">In Progress</div>
+      <div class="stat-value blue">{{ stats.inProgress }}</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Completed</div>
+      <div class="stat-value green">{{ stats.done }}</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Overdue</div>
+      <div class="stat-value red">{{ stats.overdue }}</div>
+    </div>
+  </div>
+
+  <div class="section-title">Recent Tasks</div>
+  <div class="task-list">
+    <div class="task-item" *ngFor="let task of recentTasks">
+      <div class="task-info">
+        <div class="task-title">{{ task.title }}</div>
+        <div class="task-meta">{{ task.assignee }} · Due {{ task.due }}</div>
+      </div>
+      <div class="task-right">
+        <span class="badge" [ngClass]="getStatusClass(task.status)">
+          {{ getStatusLabel(task.status) }}
+        </span>
+        <span class="priority" [class]="task.priority">{{ task.priority }}</span>
+      </div>
+    </div>
+  </div>
+</div>

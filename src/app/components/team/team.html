@@ -1,0 +1,44 @@
+<div class="team">
+  <div class="page-header">
+    <div>
+      <h1 class="page-title">Team</h1>
+      <p class="page-sub">Manage employees and task assignments</p>
+    </div>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Employee</th>
+          <th>Role</th>
+          <th>Active Tasks</th>
+          <th>Completed</th>
+          <th>Workload</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let member of members">
+          <td>
+            <div class="member">
+              <div class="avatar">{{ member.initials }}</div>
+              <div class="member-name">{{ member.name }}</div>
+            </div>
+          </td>
+          <td class="role">{{ member.role }}</td>
+          <td>
+            <span class="active-count">{{ getActiveTasks(member.initials) }}</span>
+            <span class="tasks-label"> tasks</span>
+          </td>
+          <td class="completed">{{ getCompletedTasks(member.initials) }}</td>
+          <td>
+            <div class="progress-bar">
+              <div class="progress-fill" [style.width.%]="getWorkload(member.initials)"></div>
+            </div>
+            <div class="progress-label">{{ getWorkload(member.initials) }}% active</div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

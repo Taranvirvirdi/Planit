@@ -1,0 +1,45 @@
+<div class="my-tasks">
+  <div class="page-header">
+    <div>
+      <h1 class="page-title">My Tasks</h1>
+      <p class="page-sub">Tasks assigned to you</p>
+    </div>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Task</th>
+          <th>Priority</th>
+          <th>Status</th>
+          <th>Due Date</th>
+          <th>Progress</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let task of tasks">
+          <td>
+            <div class="task-title">{{ task.title }}</div>
+            <div class="task-desc">{{ task.description }}</div>
+          </td>
+          <td>
+            <span class="priority" [class]="task.priority">{{ task.priority }}</span>
+          </td>
+          <td>
+            <span class="badge" [ngClass]="getStatusClass(task.status)">
+              {{ getStatusLabel(task.status) }}
+            </span>
+          </td>
+          <td class="due">{{ task.due }}</td>
+          <td>
+            <div class="progress-bar">
+              <div class="progress-fill" [style.width.%]="task.progress"></div>
+            </div>
+            <div class="progress-label">{{ task.progress }}%</div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
