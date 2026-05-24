@@ -10,7 +10,9 @@ import { TaskService, Task } from '../../services/task';
   styleUrl: './dashboard.scss'
 })
 export class DashboardComponent implements OnInit {
-  stats = { total: 0, inProgress: 0, done: 0, overdue: 0, pending: 0 };
+  
+  public stats = { total: 0, inProgress: 0, done: 0, overdue: 0, pending: 0 };
+
   recentTasks: Task[] = [];
 
   constructor(private taskService: TaskService) {}
